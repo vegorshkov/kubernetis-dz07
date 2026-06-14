@@ -1,0 +1,29 @@
+# Компонент 1: MQTT Broker (Mosquitto)
+mosquitto:
+  replicaCount: 1
+  image:
+    repository: eclipse-mosquitto
+    tag: "2.0.18"
+    pullPolicy: IfNotPresent
+  service:
+    port: 1883
+
+# Компонент 2: IoT Dashboard (Node-RED)
+nodered:
+  replicaCount: 1
+  image:
+    repository: nodered/node-red
+    tag: "3.1.0"
+    pullPolicy: IfNotPresent
+  service:
+    port: 1880
+
+# Компонент 3: Cache/Storage (Redis)
+redis:
+  replicaCount: 1
+  image:
+    repository: redis
+    tag: "7.2.0"
+    pullPolicy: IfNotPresent
+  service:
+    port: 6379

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-nodered
+  labels:
+    app: {{ .Release.Name }}-nodered
+spec:
+  replicas: {{ .Values.nodered.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-nodered
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-nodered
+    spec:
+      containers:
+        - name: nodered
+          image: "{{ .Values.nodered.image.repository }}:{{ .Values.nodered.image.tag }}"
+          imagePullPolicy: {{ .Values.nodered.image.pullPolicy }}
+          ports:
+            - containerPort: 1880
+

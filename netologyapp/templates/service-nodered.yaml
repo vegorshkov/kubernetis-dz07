@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-nodered
+  labels:
+    app: {{ .Release.Name }}-nodered
+spec:
+  type: NodePort
+  ports:
+    - port: {{ .Values.nodered.service.port }}
+      targetPort: 1880
+      protocol: TCP
+      name: http
+  selector:
+    app: {{ .Release.Name }}-nodered
+
